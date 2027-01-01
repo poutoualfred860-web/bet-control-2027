@@ -1,37 +1,80 @@
+import { useEffect, useState } from "react";
+
+const API = import.meta.env.VITE_API_URL || "https://bet-control-2027.onrender.com";
+
 export default function App() {
+  const [token, setToken] = useState(localStorage.getItem("token") || "");
+  const [identifiant, setIdentifiant] = useState("");
+  const [motDePasse, setMotDePasse] = useState("");
+  const [erreur, setErreur] = useState("");
+  const [chargement, setChargement] = useState(false);
+
+  useEffect(() => {
+    if (!token) return;
+    fetch(API + "/api/me", { headers: { Authorization: "Bearer " + token } })
+      .then((r) => { if (!r.ok) throw new Error(); })
+      .catch(() => { localStorage.removeItem("token"); setToken(""); });
+  }, [token]);
+
+  async function seConnecter(e) {
+    e.preventDefault();
+    setErreur("");
+    setChargement(true);
+    try {
+      const r = await fetch(API + "/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifiant, motDePasse }),
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.erreur || "Connexion impossible");
+      localStorage.setItem("token", data.token);
+      setToken(data.token);
+    } catch (err) {
+      setErreur(err.message);
+    } finally {
+      setChargement(false);
+    }
+  }
+
+  function seDeconnecter() {
+    localStorage.removeItem("token");
+    setToken("");
+  }
+
+  if (!token) {
+    return (
+      <div style={{ maxWidth: 400, margin: "40px auto", padding: 20, fontFamily: "sans-serif" }}>
+        <h1>🔒 Bet Control</h1>
+        <p>Accès réservé au propriétaire.</p>
+        <form onSubmit={seConnecter}>
+          <input
+            placeholder="Identifiant"
+            value={identifiant}
+            onChange={(e) => setIdentifiant(e.target.value)}
+            style={{ width: "100%", padding: 12, marginBottom: 10, boxSizing: "border-box" }}
+          />
+          <input
+            type="password"
+            placeholder="Mot de passe"
+            value={motDePasse}
+            onChange={(e) => setMotDePasse(e.target.value)}
+            style={{ width: "100%", padding: 12, marginBottom: 10, boxSizing: "border-box" }}
+          />
+          {erreur && <p style={{ color: "red" }}>{erreur}</p>}
+          <button disabled={chargement} style={{ width: "100%", padding: 12 }}>
+            {chargement ? "Connexion..." : "Se connecter"}
+          </button>
+        </form>
+      </div>
+    );
+  }
+
   return (
-    <div style={S.page}>
-      <div style={S.entete}>
-        <span style={S.logo}>BC</span>
-        <div>
-          <b style={{ fontSize: 18 }}>BET CONTROL 2027</b>
-          <br />
-          <span style={S.petit}>Discipline. Contrôle. Protection du budget.</span>
-        </div>
-      </div>
-
-      <div style={S.carte}>
-        <h3 style={S.h3}>🛡️ Ton bouclier</h3>
-        <p>
-          Cette application ne sert pas à parier plus.
-          Elle sert à te protéger des décisions impulsives
-          et à garder le contrôle de ton budget.
-        </p>
-      </div>
-
-      <div style={S.carte}>
-        <h3 style={S.h3}>📋 Règle numéro 1</h3>
-        <p>Aucune décision sous le coup de l'émotion. On respire, on attend, on réfléchit.</p>
-      </div>
+    <div style={{ maxWidth: 600, margin: "40px auto", padding: 20, fontFamily: "sans-serif" }}>
+      <h1>✅ Connecté</h1>
+      <p>Session sécurisée active.</p>
+      <button onClick={seDeconnecter} style={{ padding: 12 }}>Se déconnecter</button>
     </div>
   );
 }
-
-const S = {
-  page: { background: "#071426", color: "#ffffff", minHeight: "100vh", padding: 16, fontFamily: "sans-serif", maxWidth: 600, margin: "0 auto" },
-  entete: { display: "flex", gap: 12, alignItems: "center", padding: "8px 0 14px", borderBottom: "1px solid #1e3a5f", marginBottom: 8 },
-  logo: { background: "#22c55e", color: "#071426", fontWeight: "bold", borderRadius: 10, padding: "10px 12px", fontSize: 18 },
-  carte: { background: "#0d213f", border: "1px solid #1e3a5f", borderRadius: 14, padding: 16, margin: "14px 0" },
-  h3: { marginTop: 0, color: "#22c55e" },
-  petit: { color: "#94a3b8", fontSize: 13 }
-};
