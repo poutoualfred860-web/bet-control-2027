@@ -1,0 +1,9 @@
+{
+  "name": "BET CONTROL 2027",
+  "short_name": "BET CONTROL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": []
+}
