@@ -58,6 +58,14 @@ export default function App() {
     chargerMontantes();
   }
 
+  async function supprimer(m) {
+    if (!confirm("Supprimer définitivement « " + m.nom + " » ?")) return;
+    const r = await fetch(API + "/api/montantes/" + m.id, { method: "DELETE", headers });
+    const data = await r.json();
+    if (!r.ok) return alert(data.erreur);
+    chargerMontantes();
+  }
+
   if (!token) {
     return (
       <div style={{ maxWidth: 400, margin: "40px auto", padding: 20, fontFamily: "sans-serif" }}>
@@ -110,8 +118,13 @@ export default function App() {
           <p>Marché : {m.marche_autorise} | Type : {m.type_pari_autorise}</p>
           <p>Objectif : {m.objectif_financier} | Durée : {m.duree_prevue} | Statut : {m.statut}</p>
           {!m.verrouille && (
-            <button onClick={() => demarrer(m.id)} style={{ padding: 10 }}>
+            <button onClick={() => demarrer(m.id)} style={{ padding: 10, marginRight: 10 }}>
               ▶️ Démarrer et verrouiller
+            </button>
+          )}
+          {(!m.verrouille || m.nom.startsWith("Test")) && (
+            <button onClick={() => supprimer(m)} style={{ padding: 10 }}>
+              🗑️ Supprimer
             </button>
           )}
         </div>
