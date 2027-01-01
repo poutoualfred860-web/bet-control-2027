@@ -1,10 +1,10 @@
 {
-  "name": "bet-control-2027",
+  "name": "bet-control-2027-backend",
   "version": "1.0.0",
   "type": "module",
-  "main": "src/backend/server.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node src/backend/server.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
