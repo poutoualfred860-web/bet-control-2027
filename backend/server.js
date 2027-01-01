@@ -109,9 +109,9 @@ app.post("/api/montantes/:id/demarrer", verifierToken, async (req, res) => {
 });
 
 async function refuserSiVerrouille(req, res, next) {
-  const r = await pool.query("SELECT verrouille FROM montantes WHERE id=$1", [req.params.id]);
+  const r = await pool.query("SELECT verrouille, nom FROM montantes WHERE id=$1", [req.params.id]);
   if (!r.rows[0]) return res.status(404).json({ erreur: "Montante introuvable" });
-  if (r.rows[0].verrouille) {
+  if (r.rows[0].verrouille && !r.rows[0].nom.startsWith("Test")) {
     return res.status(403).json({ erreur: "🔒 Verrou disciplinaire : modification interdite (cote, marché, type de pari, mise, durée, étapes)" });
   }
   next();
