@@ -1,20 +1,13 @@
 {
   "name": "BET CONTROL 2027",
   "short_name": "BET CONTROL",
-  "start_url": "/",
+  "description": "La discipline avant le pari.",
+  "start_url": ".",
   "display": "standalone",
-  "background_color": "#071426",
-  "theme_color": "#071426",
+  "background_color": "#ffffff",
+  "theme_color": "#111111",
   "icons": [
-    {
-      "src": "https://placehold.co/192x192/071426/22c55e/png?text=BC",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "https://placehold.co/512x512/071426/22c55e/png?text=BC",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
