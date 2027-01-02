@@ -1,0 +1,88 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #111111;
+  padding: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  padding: 24px 0 16px;
+  border-bottom: 4px solid #e10600;
+  margin-bottom: 20px;
+}
+
+h1 { font-size: 32px; letter-spacing: 1px; }
+h1 span { color: #e10600; }
+
+.slogan { margin-top: 6px; font-style: italic; color: #555555; }
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 14px;
+  border-left: 5px solid #e10600;
+  padding-left: 10px;
+}
+
+section, .carte {
+  background: #ffffff;
+  border: 2px solid #eeeeee;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+label { font-weight: bold; font-size: 14px; }
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 6px 0 12px;
+  border: 2px solid #111111;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #ffffff;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #111111;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button:active { background: #e10600; }
+button.rouge { background: #e10600; }
+button.blanc { background: #ffffff; color: #111111; border: 2px solid #111111; }
+
+.grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  background: #111111;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 14px 6px;
+  text-align: center;
+}
+
+.stat strong { display: block; font-size: 22px; }
+.stat span { font-size: 12px; }
+.stat.rouge { background: #e10600; }
+
+.alerte { color: #e10600; font-weight: bold; margin-top: 12px; text-align: center; }
+.carte p { margin: 5px 0; }
